@@ -14749,6 +14749,12 @@ html[data-theme="light"] .pve-signup-method-icon{color:#3268b7;background:#e7eff
         </div>
         <button id="teamPosterClose" type="button" class="team-poster-close" aria-label="關閉預覽">×</button>
       </header>
+      <form id="teamPosterRange" class="team-poster-range" hidden aria-label="選擇招募日期範圍">
+        <label class="poster-range-field"><span>開始日期</span><input id="teamPosterRangeStart" type="date" required></label>
+        <label class="poster-range-field"><span>結束日期</span><input id="teamPosterRangeEnd" type="date" required></label>
+        <button id="teamPosterRangeApply" type="submit" class="poster-range-apply">生成圖片</button>
+        <p id="teamPosterRangeHint" class="poster-range-hint" aria-live="polite"></p>
+      </form>
       <div class="team-poster-tabs" role="group" aria-label="預覽格式"><button type="button" id="teamPosterImageTab" aria-pressed="true">圖片預覽</button><button type="button" id="teamPosterTextTab" aria-pressed="false">文字預覽</button><button type="button" id="teamPosterZoom" aria-pressed="false" title="切換圖片大小">放大</button></div>
       <div class="team-poster-body"><img id="teamPosterPreview" class="team-poster-preview" alt="隊伍圖片預覽" /><textarea id="teamPosterTextPreview" aria-label="可手動選取及複製的分享文字" readonly hidden></textarea></div>
       <p class="team-poster-status" id="teamPosterFeedback" aria-live="polite"></p>
@@ -18883,7 +18889,12 @@ html[data-theme="light"] .pve-signup-method-icon{color:#3268b7;background:#e7eff
       text:document.getElementById('teamPosterTextPreview'),
       imageTab:document.getElementById('teamPosterImageTab'),
       textTab:document.getElementById('teamPosterTextTab'),
-      shareImage:document.getElementById('teamPosterShareImage'),zoom:document.getElementById('teamPosterZoom')
+      shareImage:document.getElementById('teamPosterShareImage'),zoom:document.getElementById('teamPosterZoom'),
+      range:document.getElementById('teamPosterRange'),
+      rangeStart:document.getElementById('teamPosterRangeStart'),
+      rangeEnd:document.getElementById('teamPosterRangeEnd'),
+      rangeApply:document.getElementById('teamPosterRangeApply'),
+      rangeHint:document.getElementById('teamPosterRangeHint')
     };
     let posterBlob = null;
     let posterUrl = '';
@@ -18899,6 +18910,7 @@ html[data-theme="light"] .pve-signup-method-icon{color:#3268b7;background:#e7eff
     function closeTeamPoster(){
       posterRequestId++;
       posterElements.modal.hidden = true;
+      posterElements.range.hidden=true;
       document.body.style.removeProperty('--team-poster-open');
       if(posterUrl){ URL.revokeObjectURL(posterUrl); posterUrl=''; }
       posterElements.image.removeAttribute('src');
@@ -18912,7 +18924,7 @@ html[data-theme="light"] .pve-signup-method-icon{color:#3268b7;background:#e7eff
       if(posterElements.modal.hidden) return;
       if(e.key === 'Escape'){e.preventDefault();closeTeamPoster();}
       if(e.key === 'Tab'){
-        const focusable=[...posterElements.modal.querySelectorAll('button,textarea')].filter(el=>!el.disabled&&!el.hidden&&el.getClientRects().length);
+        const focusable=[...posterElements.modal.querySelectorAll('button,textarea,input')].filter(el=>!el.disabled&&!el.hidden&&el.getClientRects().length);
         const index=focusable.indexOf(document.activeElement);
         if(e.shiftKey && index<=0){e.preventDefault();focusable[focusable.length-1].focus();}
         else if(!e.shiftKey && index===focusable.length-1){e.preventDefault();focusable[0].focus();}
@@ -19248,6 +19260,31 @@ html[data-theme="light"] .pve-signup-method-icon{color:#3268b7;background:#e7eff
       });
       return lines.join('\n');
     }
+    function paintDayRecruitCard(ctx,dateKey,slot,x,y,cw,cardH,t){
+        const members=Array.isArray(slot.members)?slot.members:[],max=getSlotMaxPeople(slot),count=members.length;
+        const status=posterStatus(dateKey,slot),sc=posterStatusColor(status,t),accent=posterPalette(slot,t).accent,data=normalizeSlot(slot);
+        posterRoundRect(ctx,x,y,cw,cardH,24,t.card,t.line);
+        posterRoundRect(ctx,x+24,y+29,8,39,4,accent);
+        posterText(ctx,posterTeamHeading(slot),x+45,y+48,23,accent,850,cw-78);
+        posterText(ctx,formatDisplayTime(getSlotDisplayTime(slot)||'--:--'),x+25,y+107,50,t.text,900,cw-235);
+        ctx.font='800 23px '+posterFonts;const pw=ctx.measureText(status).width+36;
+        posterPill(ctx,status,x+cw-25-pw,y+84,sc,t);
+        let detail=data.teamType==='爬塔'?getTowerFloorLabel(slot)+' · '+normalizeTowerSlot(slot).towerDifficulty:'最低治療 '+getSlotMinHealer(slot)+' 人';
+        if(getSlotStatus(slot)==='時間更改')detail+=' · 原 '+formatDisplayTime(slot.time||'--:--');
+        posterText(ctx,detail,x+26,y+157,21,t.muted,700,cw-52);
+        posterText(ctx,'已確認 '+count+' / '+max+' 人',x+26,y+198,25,t.text,850,cw-52);
+        posterRoundRect(ctx,x+26,y+219,cw-52,8,4,t.track);
+        if(count)posterRoundRect(ctx,x+26,y+219,(cw-52)*Math.min(1,count/max),8,4,accent);
+        const roles=['輸出','承傷','治療','增益'],rw=(cw-52-3*10)/4;
+        roles.forEach((role,j)=>{
+          const rx=x+26+j*(rw+10),color=posterRoleColor(role,t);
+          posterRoundRect(ctx,rx,y+263,rw,46,23,posterRgb(color,t.light?.11:.18),posterRgb(color,t.light?.18:.28));
+          posterText(ctx,role+' '+countRole(members,role,slot),rx+13,y+286,20,color,800,rw-24);
+        });
+        posterLine(ctx,x+26,y+342,x+cw-26,y+342,t.line);
+        posterText(ctx,'團長 '+(members[0]?.name||'尚無隊員'),x+26,y+374,19,t.muted,700,cw-276);
+        posterRight(ctx,'待確認 '+getPendingMembers(slot).length+' · 黑工 '+getBlackWorkers(slot).length,x+cw-26,y+374,19,t.muted,700,226);
+    }
     function dayPosterPaint(dateKey,items=getDayPosterSlots(dateKey),t=posterTheme()){
       const date=parseDateKey(dateKey),n=items.length,W=1440,M=94,G=32,R=W-2*M;
       const totalConfirmed=items.reduce((sum,{slot})=>sum+(slot.members||[]).length,0);
@@ -19276,79 +19313,185 @@ html[data-theme="light"] .pve-signup-method-icon{color:#3268b7;background:#e7eff
       }
       items.forEach(({slot},i)=>{
         const x=M+i%cols*(cw+G),y=start+Math.floor(i/cols)*(cardH+G);
-        const members=Array.isArray(slot.members)?slot.members:[],max=getSlotMaxPeople(slot),count=members.length;
-        const status=posterStatus(dateKey,slot),sc=posterStatusColor(status,t),accent=posterPalette(slot,t).accent,data=normalizeSlot(slot);
-        posterRoundRect(ctx,x,y,cw,cardH,24,t.card,t.line);
-        posterRoundRect(ctx,x+24,y+29,8,39,4,accent);
-        posterText(ctx,posterTeamHeading(slot),x+45,y+48,23,accent,850,cw-78);
-        posterText(ctx,formatDisplayTime(getSlotDisplayTime(slot)||'--:--'),x+25,y+107,50,t.text,900,cw-235);
-        ctx.font='800 23px '+posterFonts;const pw=ctx.measureText(status).width+36;
-        posterPill(ctx,status,x+cw-25-pw,y+84,sc,t);
-        let detail=data.teamType==='爬塔'?getTowerFloorLabel(slot)+' · '+normalizeTowerSlot(slot).towerDifficulty:'最低治療 '+getSlotMinHealer(slot)+' 人';
-        if(getSlotStatus(slot)==='時間更改')detail+=' · 原 '+formatDisplayTime(slot.time||'--:--');
-        posterText(ctx,detail,x+26,y+157,21,t.muted,700,cw-52);
-        posterText(ctx,'已確認 '+count+' / '+max+' 人',x+26,y+198,25,t.text,850,cw-52);
-        posterRoundRect(ctx,x+26,y+219,cw-52,8,4,t.track);
-        if(count)posterRoundRect(ctx,x+26,y+219,(cw-52)*Math.min(1,count/max),8,4,accent);
-        const roles=['輸出','承傷','治療','增益'],rw=(cw-52-3*10)/4;
-        roles.forEach((role,j)=>{
-          const rx=x+26+j*(rw+10),color=posterRoleColor(role,t);
-          posterRoundRect(ctx,rx,y+263,rw,46,23,posterRgb(color,t.light?.11:.18),posterRgb(color,t.light?.18:.28));
-          posterText(ctx,role+' '+countRole(members,role,slot),rx+13,y+286,20,color,800,rw-24);
-        });
-        posterLine(ctx,x+26,y+342,x+cw-26,y+342,t.line);
-        posterText(ctx,'團長 '+(members[0]?.name||'尚無隊員'),x+26,y+374,19,t.muted,700,cw-276);
-        posterRight(ctx,'待確認 '+getPendingMembers(slot).length+' · 黑工 '+getBlackWorkers(slot).length,x+cw-26,y+374,19,t.muted,700,226);
+        paintDayRecruitCard(ctx,dateKey,slot,x,y,cw,cardH,t);
       });
       posterLine(ctx,M,H-62,W-M,H-62,t.line);
       posterText(ctx,'夢回花深處',M,H-29,21,t.soft,750);
       posterRight(ctx,'每日招募總覽',W-M,H-29,21,t.soft,700);
       return canvas;
     }
-    async function generateDayPosterAsset(dateKey,items,theme=posterTheme()){
-      if(document.fonts?.ready) await Promise.race([document.fonts.ready,new Promise(resolve=>setTimeout(resolve,2000))]);
-      const canvas=dayPosterPaint(dateKey,items,theme);
-      const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('PNG 產生失敗')),'image/png'));
-      return {
-        blob,
-        rosterText:buildDayPosterText(dateKey,items),
-        name:`夢回花深處_每日招募_${dateKey}.png`
-      };
+    function getPosterDateKeys(){
+      return getDatesToShow().map(formatDate);
     }
-    async function openDayPoster(dateKey){
-      if(!globalData?.[dateKey]){alert('找不到這一天的資料，請稍後再試。');return;}
-      posterRequestId++;
-      const requestId=posterRequestId;
-      posterPriorFocus=document.activeElement;
-      posterElements.modal.hidden=false;
-      posterElements.image.removeAttribute('src');
-      posterElements.download.disabled=true;
-      posterElements.copyImage.disabled=true;
-      const items=getDayPosterSlots(dateKey);
-      initPosterPreview(buildDayPosterText(dateKey,items));
-      if(posterElements.kicker) posterElements.kicker.textContent='每日招募分享';
-      if(posterElements.title) posterElements.title.textContent=`${dateKey} 招募圖`;
-      posterFeedback('正在生成當日招募圖片…');
-      posterElements.close.focus();
+    function resolvePosterDateRange(start,end,keys=getPosterDateKeys()){
+      const first=keys.indexOf(start),last=keys.indexOf(end);
+      if(first<0||last<0)throw new Error('請選擇目前可查看的日期。');
+      if(first>last)throw new Error('結束日期不得早於開始日期。');
+      return keys.slice(first,last+1);
+    }
+    function buildRangePosterText(days){
+      if(days.length===1)return buildDayPosterText(days[0].dateKey,days[0].items);
+      const first=days[0].dateKey,last=days[days.length-1].dateKey;
+      const count=days.reduce((sum,day)=>sum+day.items.length,0);
+      const lines=['【夢回花深處｜副本招募總覽】',first+' ～ '+last,'共 '+days.length+' 天 · '+count+' 隊'];
+      days.forEach(day=>{
+        const date=parseDateKey(day.dateKey);
+        lines.push('', '━━ '+day.dateKey+' '+(date?weekdayText(date):'')+' ━━',
+          ...buildDayPosterText(day.dateKey,day.items).split('\n').slice(2));
+      });
+      return lines.join('\n');
+    }
+    function rangePosterPaint(days,t=posterTheme()){
+      if(days.length===1)return dayPosterPaint(days[0].dateKey,days[0].items,t);
+      const W=1440,M=94,G=32,R=W-2*M,cardH=406;
+      const all=days.flatMap(day=>day.items.map(({slot})=>({slot,dateKey:day.dateKey})));
+      const total=all.length,open=all.filter(({slot,dateKey})=>posterStatus(dateKey,slot)==='招募中').length;
+      const confirmed=all.reduce((sum,{slot})=>sum+(slot.members||[]).length,0);
+      const black=all.reduce((sum,{slot})=>sum+getBlackWorkers(slot).length,0);
+      let y=456;
+      const sections=days.map(day=>{
+        const n=day.items.length,cols=n>1?2:1,cw=(R-G*(cols-1))/cols;
+        const headY=y,cardY=y+75;
+        y=cardY+(n?Math.ceil(n/cols)*(cardH+G)-G:94)+62;
+        return {...day,n,cols,cw,headY,cardY};
+      });
+      const H=y+32,canvas=document.createElement('canvas');
+      // Very long 14-day posters must stay within conservative browser/mobile canvas limits.
+      const scale=Math.min(1,14000/H,Math.sqrt(12000000/(W*H)));
+      canvas.width=Math.max(1,Math.floor(W*scale));canvas.height=Math.max(1,Math.floor(H*scale));
+      const ctx=canvas.getContext('2d');if(!ctx)throw new Error('瀏覽器無法建立圖片');
+      ctx.scale(canvas.width/W,canvas.height/H);
+      ctx.fillStyle=t.bg;ctx.fillRect(0,0,W,H);
+      posterRoundRect(ctx,M,58,48,48,12,posterRgb(t.accent,t.light?.10:.17));
+      posterRoundRect(ctx,M+13,71,22,22,6,t.accent);
+      posterText(ctx,'夢回花深處',M+65,82,29,t.muted,800);
+      posterRight(ctx,'副本助手',W-M,82,22,t.soft,700);
+      posterText(ctx,'副本招募總覽',M,150,52,t.text,900);
+      posterText(ctx,days[0].dateKey+'  ～  '+days[days.length-1].dateKey,M,226,31,t.muted,700,R);
+      posterRight(ctx,'共 '+days.length+' 天',W-M,226,26,t.muted,750);
+      [['全部隊伍',total],['尚可報名',open],['已確認',confirmed],['黑工／補位',black]].forEach(([label,value],i)=>{
+        const w=(R-3*22)/4,x=M+i*(w+22);
+        posterRoundRect(ctx,x,274,w,118,18,t.surface,t.line);
+        posterText(ctx,label,x+24,308,23,t.muted,800);
+        posterText(ctx,String(value),x+24,354,43,t.text,900);
+      });
+      sections.forEach(day=>{
+        const date=parseDateKey(day.dateKey);
+        posterText(ctx,day.dateKey+'  '+(date?weekdayText(date):''),M,day.headY+24,34,t.text,850);
+        posterRight(ctx,day.n+' 隊',W-M,day.headY+24,24,t.muted,750);
+        posterLine(ctx,M,day.headY+53,W-M,day.headY+53,t.line);
+        if(!day.n){
+          posterRoundRect(ctx,M,day.cardY,R,94,18,t.surface,t.line);
+          posterText(ctx,'目前沒有隊伍',M+30,day.cardY+47,26,t.muted,700);
+        }else day.items.forEach(({slot},i)=>{
+          paintDayRecruitCard(ctx,day.dateKey,slot,M+i%day.cols*(day.cw+G),day.cardY+Math.floor(i/day.cols)*(cardH+G),day.cw,cardH,t);
+        });
+      });
+      posterLine(ctx,M,H-57,W-M,H-57,t.line);
+      posterText(ctx,'夢回花深處',M,H-26,21,t.soft,750);
+      posterRight(ctx,'副本招募總覽',W-M,H-26,21,t.soft,700);
+      return canvas;
+    }
+    async function generateRangePosterAsset(days,theme=posterTheme()){
+      if(document.fonts?.ready)await Promise.race([document.fonts.ready,new Promise(resolve=>setTimeout(resolve,2000))]);
+      const canvas=rangePosterPaint(days,theme);
+      const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('PNG 產生失敗')),'image/png'));
+      const first=days[0].dateKey,last=days[days.length-1].dateKey;
+      return {blob,rosterText:buildRangePosterText(days),name:days.length===1
+        ?'夢回花深處_每日招募_'+first+'.png'
+        :'夢回花深處_招募總覽_'+first+'至'+last+'.png'};
+    }
+    function posterRangeBusy(busy){
+      posterElements.rangeStart.disabled=busy;
+      posterElements.rangeEnd.disabled=busy;
+      posterElements.rangeApply.disabled=busy;
+      posterElements.rangeApply.textContent=busy?'生成中…':'生成圖片';
+    }
+    function syncPosterRangeHint(){
       try{
-        const asset=await generateDayPosterAsset(dateKey,items);
+        const keys=resolvePosterDateRange(posterElements.rangeStart.value,posterElements.rangeEnd.value);
+        posterElements.rangeHint.textContent='共 '+keys.length+' 天（可選未來 14 天）';
+        posterElements.rangeHint.dataset.error='false';
+        posterElements.rangeApply.disabled=false;
+        return keys;
+      }catch(error){
+        posterElements.rangeHint.textContent=error.message;
+        posterElements.rangeHint.dataset.error='true';
+        posterElements.rangeApply.disabled=true;
+        return [];
+      }
+    }
+    function setupPosterRange(dateKey){
+      const keys=getPosterDateKeys();
+      const date=keys.includes(dateKey)?dateKey:keys[0];
+      for(const input of [posterElements.rangeStart,posterElements.rangeEnd]){
+        input.min=keys[0];input.max=keys[keys.length-1];input.value=date;
+      }
+      posterElements.range.hidden=false;
+      posterRangeBusy(false);syncPosterRangeHint();
+    }
+    function invalidatePosterRange(){
+      const keys=syncPosterRangeHint();
+      // Old preview must not be copied by accident after the date range changes.
+      posterRequestId++;
+      posterElements.image.removeAttribute('src');
+      initPosterPreview('');
+      posterElements.download.disabled=true;posterElements.copyImage.disabled=true;
+      posterFeedback(keys.length?'按「生成圖片」更新所選日期範圍。':'請選擇有效日期範圍。',!keys.length);
+    }
+    posterElements.rangeStart.addEventListener('change',()=>{
+      if(posterElements.rangeStart.value>posterElements.rangeEnd.value)
+        posterElements.rangeEnd.value=posterElements.rangeStart.value;
+      invalidatePosterRange();
+    });
+    posterElements.rangeEnd.addEventListener('change',invalidatePosterRange);
+    posterElements.range.addEventListener('submit',event=>{
+      event.preventDefault();
+      const keys=syncPosterRangeHint();
+      if(keys.length)void renderPosterDateRange(keys);
+    });
+    async function renderPosterDateRange(keys){
+      if(!keys.length||posterElements.modal.hidden||posterElements.range.hidden)return;
+      const requestId=++posterRequestId;
+      const days=keys.map(dateKey=>({dateKey,items:getDayPosterSlots(dateKey)}));
+      posterElements.image.removeAttribute('src');
+      posterElements.download.disabled=true;posterElements.copyImage.disabled=true;
+      initPosterPreview(buildRangePosterText(days));
+      const single=days.length===1;
+      if(posterElements.kicker)posterElements.kicker.textContent=single?'每日招募分享':'日期範圍分享';
+      if(posterElements.title)posterElements.title.textContent=single?keys[0]+' 招募圖':'副本招募總覽';
+      posterRangeBusy(true);
+      posterFeedback(single?'正在生成當日招募圖片…':'正在生成 '+days.length+' 天的招募圖片…');
+      try{
+        const asset=await generateRangePosterAsset(days);
         if(requestId!==posterRequestId)return;
         if(posterUrl)URL.revokeObjectURL(posterUrl);
-        posterBlob=asset.blob;
-        posterUrl=URL.createObjectURL(asset.blob);
-        posterElements.image.src=posterUrl;
-        posterRosterText=asset.rosterText;
+        posterBlob=asset.blob;posterUrl=URL.createObjectURL(asset.blob);
+        posterElements.image.src=posterUrl;posterRosterText=asset.rosterText;
         if(posterElements.text.value!==posterRosterText)posterElements.text.value=posterRosterText;
         posterName=asset.name;updatePosterShare();posterElements.zoom.hidden=posterElements.image.hidden;
-        posterElements.download.disabled=false;
-        posterElements.copyImage.disabled=false;
-        posterElements.copyText.disabled=false;
-        posterFeedback('每日招募圖已生成，可下載 PNG 或複製分享。');
+        // Keep multi-day posters readable instead of shrinking a long image to a narrow thumbnail.
+        if(!single){
+          posterElements.image.classList.add('poster-zoomed');
+          posterElements.zoom.textContent='縮小';posterElements.zoom.setAttribute('aria-pressed','true');
+          posterElements.image.parentElement.scrollTop=0;
+        }
+        posterElements.download.disabled=false;posterElements.copyImage.disabled=false;posterElements.copyText.disabled=false;
+        posterFeedback(single?'每日招募圖已生成，可下載 PNG 或複製分享。':'已生成 '+days.length+' 天招募總覽，可下載 PNG 或複製分享。');
       }catch(error){
         if(requestId!==posterRequestId)return;
-        console.error('生成每日招募圖失敗',error);
+        console.error('生成日期範圍招募圖失敗',error);
         setPosterTab('text');posterFeedback('圖片生成失敗，仍可複製文字名單。',true);
+      }finally{
+        if(requestId===posterRequestId){posterRangeBusy(false);syncPosterRangeHint();}
       }
+    }
+    async function openDayPoster(dateKey){
+      posterPriorFocus=document.activeElement;
+      posterElements.modal.hidden=false;
+      setupPosterRange(dateKey);
+      posterElements.close.focus();
+      await renderPosterDateRange(syncPosterRangeHint());
     }
 
     async function openTeamPoster(dateKey,slotIndex){
@@ -19358,6 +19501,7 @@ html[data-theme="light"] .pve-signup-method-icon{color:#3268b7;background:#e7eff
       const requestId=posterRequestId;
       posterPriorFocus=document.activeElement;
       posterElements.modal.hidden=false;
+      posterElements.range.hidden=true;
       posterElements.image.removeAttribute('src');
       posterElements.download.disabled=true;
       posterElements.copyImage.disabled=true;
@@ -22504,6 +22648,37 @@ html body #teamPosterModal .team-poster-preview.poster-zoomed{max-height:none;}
 @media(max-width:480px){
  html body .app-workspace .team-share-dropdown{min-width:198px!important;}
  html body .app-workspace .team-share-dropdown .team-share-item{font-size:12px!important;min-height:49px!important;gap:9px;}
+}
+</style>
+
+<style id="pve-poster-range-style">
+html body #teamPosterModal .team-poster-range{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;
+ gap:9px 12px;align-items:end;margin:16px 24px 0;padding:14px;
+ border:1px solid var(--pve-modal-border);border-radius:14px;background:var(--pve-modal-soft);flex-shrink:0;
+}
+html body #teamPosterModal .poster-range-field{display:flex;flex-direction:column;gap:6px;min-width:0;font-size:12px;font-weight:800;color:var(--pve-modal-muted);}
+html body #teamPosterModal .poster-range-field input{
+ width:100%;min-width:0;box-sizing:border-box;height:43px;padding:8px 10px;
+ font:inherit;font-size:14px;font-weight:700;color:var(--pve-modal-text);
+ border:1px solid var(--pve-modal-border);border-radius:10px;background:var(--pve-modal-surface);color-scheme:dark;
+}
+html[data-theme="light"] body #teamPosterModal .poster-range-field input{color-scheme:light;}
+html body #teamPosterModal .poster-range-apply{
+ min-height:43px;padding:9px 17px;border:1px solid #486bc6;border-radius:10px;
+ background:#486bc6;color:#fff;font-size:13px;font-weight:800;white-space:nowrap;cursor:pointer;
+}
+html body #teamPosterModal .poster-range-apply:hover:not(:disabled){background:#3c5db6;}
+html body #teamPosterModal .poster-range-hint{
+ grid-column:1/-1;margin:0;font-size:11px;font-weight:650;color:var(--pve-modal-muted);line-height:1.5;
+}
+html body #teamPosterModal .poster-range-hint[data-error="true"]{color:var(--ui-danger);}
+html body #teamPosterModal .poster-range-field input:focus-visible{outline:2px solid var(--pve-modal-blue);outline-offset:2px;}
+@media(max-width:650px){
+ html body #teamPosterModal .team-poster-range{grid-template-columns:repeat(2,minmax(0,1fr));margin:10px 14px 0;padding:10px;gap:7px 9px;}
+ html body #teamPosterModal .poster-range-field input{height:40px;font-size:12px;padding:7px 6px;}
+ html body #teamPosterModal .poster-range-apply{grid-column:2;grid-row:2;min-height:36px;font-size:12px;padding:7px 9px;}
+ html body #teamPosterModal .poster-range-hint{grid-column:1;grid-row:2;align-self:center;font-size:10px;}
 }
 </style>
 </body>
