@@ -5000,6 +5000,68 @@ html[data-theme="light"] .profession-pill{color:color-mix(in srgb,var(--job-tone
 #playerList .player-metric>span{font-size:11px!important;white-space:normal;overflow-wrap:anywhere}
 @media(max-width:420px){#playerList .player-row{grid-template-columns:30px minmax(0,1fr) minmax(66px,86px)!important;gap:7px!important;padding:8px!important}#playerList .player-more{width:30px}#playerList .player-name-line .player-name{font-size:15px!important}#playerList .sidebar-best-top .sidebar-rank-main{font-size:23px!important}}
 </style>
+<style id="competition-png-dialog-style">
+#competitionPngDialog{width:min(1180px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);margin:auto;padding:0;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--text);box-shadow:0 24px 90px #0005;overflow:hidden}
+#competitionPngDialog:not([open]){display:none!important}
+#competitionPngDialog::backdrop{background:rgba(7,13,23,.7);backdrop-filter:blur(3px)}
+#competitionPngDialog .competition-png-frame{display:flex;flex-direction:column;gap:14px;padding:20px;max-height:calc(100dvh - 34px);min-height:0}
+#competitionPngDialog .competition-png-heading,#competitionPngDialog .competition-png-tools,#competitionPngDialog .competition-png-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0}
+#competitionPngDialog h2{font-size:21px;font-weight:850;line-height:1.3;margin:0}
+#competitionPngDialog .competition-png-close{width:38px;height:38px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--text);font-size:26px;line-height:1;display:grid;place-items:center}
+#competitionPngDialog .competition-png-styles{display:flex;gap:4px;padding:4px;background:var(--surface2);border:1px solid var(--line);border-radius:11px}
+#competitionPngDialog .competition-png-styles button{min-width:76px;height:36px;border:0;border-radius:8px;background:transparent;color:var(--muted);font-size:14px;font-weight:800;padding:0 14px}
+#competitionPngDialog .competition-png-styles button[aria-pressed="true"]{background:var(--surface);color:var(--blue);box-shadow:0 0 0 1px var(--line),0 1px 5px #0001}
+#competitionPngDialog .competition-png-preview{min-height:120px;max-height:min(62vh,620px);overflow:auto;overscroll-behavior:contain;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;flex:1 1 auto}
+#competitionPngDialog .competition-png-preview img{display:block;width:100%;height:auto;max-width:100%;border-radius:4px;user-select:auto;-webkit-touch-callout:default}
+#competitionPngDialog .competition-png-preview.is-zoomed img{width:var(--png-zoom-width);max-width:none}
+#competitionPngDialog [hidden]{display:none!important}
+#competitionPngDialog .competition-png-placeholder{min-height:150px;display:grid;place-items:center;color:var(--muted);font-size:14px;text-align:center;padding:16px}
+#competitionPngStatus{font-size:13px;color:var(--muted);line-height:1.55;min-width:0;overflow-wrap:anywhere}
+#competitionPngStatus[data-error="1"]{color:var(--orange)}
+#competitionPngDialog .competition-png-actions{display:flex;gap:8px;flex-shrink:0}
+#competitionPngDialog .btn{font-size:14px;min-height:42px;white-space:nowrap}
+#competitionPngDialog button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media(max-width:600px){
+ #competitionPngDialog{width:calc(100vw - 18px);max-height:calc(100dvh - 18px);border-radius:15px}
+ #competitionPngDialog .competition-png-frame{padding:14px;gap:12px;max-height:calc(100dvh - 20px)}
+ #competitionPngDialog h2{font-size:19px}
+ #competitionPngDialog .competition-png-footer{align-items:stretch;flex-direction:column;gap:9px}
+ #competitionPngDialog .competition-png-actions .btn{flex:1}
+ #competitionPngDialog .competition-png-preview{padding:6px;max-height:56vh}
+}
+</style>
+
+<style id="speed-header-button-refinement">
+.hero .hero-actions.speed-actions-organized .speed-toolbar-left{padding-right:0;border:0}
+.hero .hero-actions.speed-actions-organized #pngBtn{background:color-mix(in srgb,var(--blue) 12%,var(--surface));border-color:color-mix(in srgb,var(--blue) 35%,var(--line));color:var(--text)}
+.hero .hero-actions.speed-actions-organized .speed-toolbar-popover #newDungeonBtn{color:var(--text)!important;box-shadow:none!important}
+.hero .hero-actions.speed-actions-organized .speed-toolbar-popover{max-height:min(60dvh,390px);overflow:auto}
+@media(max-width:760px){.hero .hero-actions.speed-actions-organized .speed-toolbar-popover{right:0;left:auto}}
+</style>
+<style id="speed-rank-review-style">
+#speedRankReviewBar[hidden]{display:none!important}
+#speedRankReviewBar{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 12px;border:1px solid color-mix(in srgb,var(--blue) 30%,var(--line));border-radius:11px;background:color-mix(in srgb,var(--blue) 8%,var(--surface));min-width:0}
+#speedRankReviewBar .speed-rank-review-text{display:flex;align-items:center;flex-wrap:wrap;gap:5px 12px;min-width:0;font-size:13px}
+#speedRankReviewBar strong{color:var(--blue);font-size:13px}
+#speedRankReviewCount{font-weight:650;color:var(--text);font-variant-numeric:tabular-nums;white-space:normal}
+#speedRankReviewBar #speedRankReviewEnd{width:auto!important;min-width:0!important;min-height:34px!important;padding:6px 10px;flex-shrink:0;white-space:nowrap!important}
+#speedRankReviewBar.all-done{border-color:color-mix(in srgb,var(--green) 43%,var(--line));background:color-mix(in srgb,var(--green) 9%,var(--surface))}
+#speedRankReviewBar.all-done strong{color:var(--green)}
+.rank-review-status{display:inline-flex;align-items:center;padding:3px 7px;border-radius:6px;font-size:11px!important;font-weight:750;line-height:1.4;white-space:nowrap;margin:0 0 2px}
+.rank-review-pending .rank-review-status{color:var(--orange);background:color-mix(in srgb,var(--orange) 10%,var(--surface))}
+.rank-review-done .rank-review-status{color:var(--green);background:color-mix(in srgb,var(--green) 11%,var(--surface))}
+#quickGrid .rank-review-done>.quick-card,#teamList .team-card.rank-review-done{border-color:color-mix(in srgb,var(--green) 32%,var(--line))!important;background:color-mix(in srgb,var(--green) 5%,var(--surface))!important}
+#teamList .team-summary-main .rank-review-status{margin-top:5px;align-self:flex-start;width:max-content}
+@media(max-width:450px){#speedRankReviewBar{padding:8px;gap:7px}#speedRankReviewBar .speed-rank-review-text{gap:3px 8px;flex-direction:column;align-items:flex-start}#speedRankReviewCount{font-size:12px}}
+</style>
+<style id="rank-review-session-groups">
+#quickGrid>.quick-card[hidden]{display:none!important}
+#quickGrid>.rank-review-section,#teamList>.rank-review-section{grid-column:1/-1;display:flex!important;align-items:center;justify-content:space-between;gap:12px;min-width:0;padding:10px 13px;border:1px solid color-mix(in srgb,var(--orange) 28%,var(--line));border-radius:10px;background:color-mix(in srgb,var(--orange) 8%,var(--surface));color:var(--text);font-size:13px;text-align:left}
+#quickGrid>.rank-review-section.is-done,#teamList>.rank-review-section.is-done{margin-top:9px;background:color-mix(in srgb,var(--green) 11%,var(--surface));border-color:color-mix(in srgb,var(--green) 35%,var(--line));color:var(--green)}
+.rank-review-section>strong{font-size:14px;font-weight:850}.rank-review-section>span{font-size:12px;font-weight:800;color:var(--muted);white-space:nowrap}
+#quickGrid .rank-review-done>.quick-card,#quickGrid>.quick-card.rank-review-done,#teamList .team-card.rank-review-done{border-color:color-mix(in srgb,var(--green) 40%,var(--line))!important;background:color-mix(in srgb,var(--green) 7%,var(--surface))!important}
+#quickGrid .rank-review-done .rank-review-status,#teamList .rank-review-done .rank-review-status{color:var(--green);background:color-mix(in srgb,var(--green) 15%,var(--surface))}
+</style>
 </head>
 <body>
 <nav class="topbar"><div class="topbar-inner">
@@ -5007,7 +5069,6 @@ html[data-theme="light"] .profession-pill{color:color-mix(in srgb,var(--job-tone
   <div class="nav-wrap"><div class="nav">
     <a href="5人競速" class="">5 人競速</a>
     <a href="10人競速" class="active">10 人競速</a>
-    <a href="百業戰">百業戰</a>
   </div><button class="theme-btn" id="themeBtn">☀ 白天</button></div>
 </div></nav>
 
@@ -5093,7 +5154,7 @@ html[data-theme="light"] .profession-pill{color:color-mix(in srgb,var(--job-tone
 
   <section class="phase-standings" id="phaseStandings" aria-label="當期隊伍總表">
     <div class="phase-standings-header">
-      <div><h2 id="standingsTitle">第一期 · 隊伍總表</h2><p id="standingsSubtitle">與 PNG 相同的欄位；成績更新後即時同步顯示。</p></div>
+      <div><h2 id="standingsTitle">第一期 · 隊伍總表</h2><p id="standingsSubtitle">成績更新後即時同步顯示。</p></div>
       <div class="standings-actions"><button type="button" class="btn primary" id="bottomPngBtn">↓ 下載本期 PNG</button><button type="button" class="btn" id="bottomExcelBtn">↓ 匯出本期 Excel</button></div>
     </div>
     <div class="standings-legend"><span class="drop-flag best">個人最佳</span><span class="mode-pill challenge">挑戰本</span></div>
@@ -5345,6 +5406,33 @@ html[data-theme="light"] .profession-pill{color:color-mix(in srgb,var(--job-tone
  </div>
 </div>
 
+<dialog id="competitionPngDialog" aria-labelledby="competitionPngHeading">
+  <div class="competition-png-frame">
+    <header class="competition-png-heading">
+      <h2 id="competitionPngHeading">產生戰績圖片</h2>
+      <button class="competition-png-close" id="competitionPngClose" type="button" aria-label="關閉">×</button>
+    </header>
+    <div class="competition-png-tools">
+      <div class="competition-png-styles" role="group" aria-label="圖片樣式">
+        <button type="button" data-png-style="legacy" aria-pressed="false">舊版</button>
+        <button type="button" data-png-style="modern" aria-pressed="true">新版</button>
+      </div>
+      <button type="button" class="btn competition-png-zoom" id="competitionPngZoom" aria-pressed="false" disabled>放大檢視</button>
+    </div>
+    <div class="competition-png-preview" id="competitionPngPreview">
+      <div id="competitionPngPlaceholder" class="competition-png-placeholder">正在產生圖片…</div>
+      <img id="competitionPngImage" alt="競速戰績圖片預覽" hidden draggable="false">
+    </div>
+    <footer class="competition-png-footer">
+      <div id="competitionPngStatus" role="status" aria-live="polite"></div>
+      <div class="competition-png-actions">
+        <button type="button" class="btn" id="competitionPngDownload" disabled>↓ 下載 PNG</button>
+        <button type="button" class="btn primary" id="competitionPngCopy" disabled>複製圖片</button>
+      </div>
+    </footer>
+  </div>
+</dialog>
+
 <div class="toast" id="toast"></div>
 
 <script type="module">
@@ -5370,6 +5458,42 @@ const PHASE_NAMES={1:"第一期",2:"第二期",3:"第三期"};
 const PHASE_VIEW_CACHE=`wwm_speed_phase_view_v1_${SIZE}`;
 let selectedPhase=1;
 let phaseSelections={};
+/* The update checklist belongs only to this open page. Refreshing or reopening clears it. */
+const rankReviewScopes=new Map();
+let rankReviewRefresh=null;
+function rankReviewKey(dungeonId=selectedDungeonId,phase=selectedPhase){return dungeonId?JSON.stringify([String(dungeonId),Number(phase)]):"";}
+function rankReviewGet(dungeonId=selectedDungeonId,phase=selectedPhase){return rankReviewScopes.get(rankReviewKey(dungeonId,phase))||null;}
+function rankReviewActive(dungeonId=selectedDungeonId,phase=selectedPhase){return rankReviewGet(dungeonId,phase)?.active===true;}
+function rankReviewSetActive(active,dungeonId=selectedDungeonId,phase=selectedPhase){
+  const key=rankReviewKey(dungeonId,phase);if(!key)return;
+  let state=rankReviewScopes.get(key);
+  if(!state){if(!active)return;state={active:true,done:new Map()};rankReviewScopes.set(key,state);}
+  state.active=!!active;
+}
+function rankReviewEnd(){rankReviewScopes.delete(rankReviewKey());}
+function rankReviewRank(result){const rank=Number(result?.rank||0);return Number.isInteger(rank)&&rank>0?rank:0;}
+function rankReviewDone(team,phase=selectedPhase){
+  return !!team&&!!rankReviewGet(team.dungeonId,phase)?.done.has(String(team.id));
+}
+function rankReviewMark(team,phase=selectedPhase,kind="updated"){
+  if(!team||!phaseResult(team,phase))return;
+  rankReviewSetActive(true,team.dungeonId,phase);
+  rankReviewGet(team.dungeonId,phase)?.done.set(String(team.id),kind);
+  // The saved result can trigger synchronous and asynchronous UI refreshes. The
+  // stable team ID, not a changing record snapshot, controls this session's group.
+  queueMicrotask(()=>rankReviewRefresh?.());
+}
+function rankReviewNoteSaved(team,phase,previousResult){
+  if(!phaseResult(team,phase))return;
+  // An actual existing score save starts the current-page checklist, including
+  // changes to/from an unranked result. First-time results join it only if active.
+  if(previousResult||rankReviewActive(team.dungeonId,phase))rankReviewMark(team,phase,"updated");
+}
+function rankReviewCategory(team,phase=selectedPhase){return rankReviewDone(team,phase)?2:0;}
+function rankReviewProgress(list=visibleTeams()){
+  const done=list.filter(team=>rankReviewDone(team)).length;
+  return {pending:list.length-done,done,total:list.length};
+}
 function recordPhase(r){const n=Number(r?.phase||1);return n===2||n===3?n:1}
 function phaseResult(team,phase=selectedPhase){
   if(!team)return null;
@@ -5557,7 +5681,7 @@ function renderPhaseSummary(){
 function renderStandings(){
   const dg=currentDungeon(),exportTeams=buildExportTeams();
   $("standingsTitle").textContent=`${dg?.name||"副本"} · ${PHASE_NAMES[selectedPhase]}隊伍總表`;
-  $("standingsSubtitle").textContent=`${SIZE} 人競速 · ${exportTeams.length} 隊已記錄 / ${visibleTeams().length} 隊 · 依排名排列`;
+  $("standingsSubtitle").textContent=`${SIZE} 人競速 · ${exportTeams.length} 隊已記錄 / ${visibleTeams().length} 隊 · 依通關時間排列`;
   const wrap=$("standingsScroll");
   if(!dg){wrap.innerHTML='<div class="standings-empty">請先選擇副本。</div>';return}
   if(!visibleTeams().length){wrap.innerHTML='<div class="standings-empty">本期尚未建立隊伍。</div>';return}
@@ -5821,6 +5945,20 @@ function teamModeLabel(team){return normalizeTeamMode(team)==="challenge"?"挑�
 function manualRankOf(team){
   const n=Number(phaseResult(team)?.rank||0);
   return Number.isInteger(n)&&n>0?n:null;
+}
+function validCompetitionTime(value){
+  const n=Number(value);
+  return Number.isFinite(n)&&n>0?n:Infinity;
+}
+function sortTeamsByFinishTime(list,groupRanked=false){
+  return (list||[]).slice().sort((a,b)=>{
+    const ar=manualRankOf(a),br=manualRankOf(b);
+    if(groupRanked&&((ar===null)!==(br===null)))return ar===null?1:-1;
+    const ta=validCompetitionTime(phaseResult(a)?.timeMs),tb=validCompetitionTime(phaseResult(b)?.timeMs);
+    if(ta!==tb)return ta<tb?-1:1;
+    if(ar!==br)return (ar??Infinity)<(br??Infinity)?-1:1;
+    return String(a.name||"").localeCompare(String(b.name||""),"zh-Hant");
+  });
 }
 function sortTeamsByManualRank(list){
   return (list||[]).slice().sort((a,b)=>{
@@ -6137,7 +6275,7 @@ function renderSelectedPlayer(){
     `<div class="stat"><span>共同最佳</span><strong>${bestRecordDisplay(best)}</strong></div>`;
 }
 function renderQuick(){
-  const list=sortTeamsByManualRank(filteredVisibleTeams());
+  const list=sortTeamsByFinishTime(filteredVisibleTeams());
   $("quickGrid").innerHTML=list.length?list.map(t=>{
     const cur=phaseResult(t);
     const members=phaseMembersOf(t).filter(Boolean).map(v=>slotPerson(t,v)).filter(Boolean);
@@ -6235,7 +6373,7 @@ function resultHtml(t){
   </div>`;
 }
 function renderTeams(){
-  const list=sortTeamsByManualRank(filteredVisibleTeams());
+  const list=sortTeamsByFinishTime(filteredVisibleTeams());
   const selected=selectedFilterPlayers();
 
   $("boardSub").textContent=selected.length
@@ -6603,6 +6741,7 @@ async function saveResult(teamId){
 
   if(over.length&&!confirm(`以下玩家會超過上榜限制：\n${over.join("、")}\n\n仍要儲存嗎？`))return;
 
+  const previousRankResult=phaseResult(t)?{...phaseResult(t)}:null;
   const existingRecordId=phaseResult(t)?.recordId || (selectedPhase===1?`record_${t.id}`:`record_${t.id}_p${selectedPhase}`);
   const existingCreatedAt=
     records.find(r=>r.id===existingRecordId)?.createdAtMs ||
@@ -6652,6 +6791,7 @@ async function saveResult(teamId){
   t._sync="pending";
 
   saveLocalPage();
+  rankReviewNoteSaved(t,rec.phase,previousRankResult);
   renderAll();
 
   await syncRecord(rec);
@@ -6738,6 +6878,9 @@ async function saveRecordEdit(){
     return;
   }
 
+  const reviewPhase=recordPhase(r);
+  const previousRankResult=phaseResult(t,reviewPhase)?{...phaseResult(t,reviewPhase)}:null;
+  const isCurrentRecord=previousRankResult?.recordId===r.id;
   r.mode=r.mode||normalizeTeamMode(t);
   r.rank=rank;
   r.boss1Ms=Number.isFinite(boss1Ms)?boss1Ms:null;
@@ -6766,6 +6909,7 @@ async function saveRecordEdit(){
   }
 
   saveLocalPage();
+  if(isCurrentRecord)rankReviewNoteSaved(t,reviewPhase,previousRankResult);
   closeModal("recordEditModal");
   renderAll();
 
@@ -7439,7 +7583,7 @@ function sheet(name,headers,rows){
   </Worksheet>`;
 }
 function buildExportTeams(){
-  return sortTeamsByManualRank(visibleTeams())
+  return sortTeamsByFinishTime(visibleTeams(),true)
     .filter(t=>phaseResult(t))
     .map(t=>{
       const result=phaseResult(t)||{};
@@ -7745,19 +7889,188 @@ function drawRoundRect(ctx,x,y,w,h,r,fill,stroke){
 
 
 
-function exportPNG(){
-  const dg=currentDungeon();
-  if(!dg){
-    alert("目前沒有可匯出的副本。");
-    return;
+/* PNG layout is independent of the page theme and works for both roster sizes. */
+function competitionHasRank(result){
+  const rank=Number(result?.rank||0);
+  return Number.isInteger(rank)&&rank>0;
+}
+function competitionOrderedTeams(teams){
+  const timeOf=({result})=>validCompetitionTime(result?.timeMs);
+  const cmp=(a,b)=>{
+    const ta=timeOf(a),tb=timeOf(b);
+    if(ta!==tb)return ta<tb?-1:1;
+    const ra=competitionHasRank(a.result)?Number(a.result.rank):Infinity;
+    const rb=competitionHasRank(b.result)?Number(b.result.rank):Infinity;
+    if(ra!==rb)return ra<rb?-1:1;
+    return String(a.team?.name||"").localeCompare(String(b.team?.name||""),"zh-Hant");
+  };
+  return [...teams.filter(({result})=>competitionHasRank(result)).sort(cmp),...teams.filter(({result})=>!competitionHasRank(result)).sort(cmp)];
+}
+function renderCompetitionPNG(dg,exportTeams){
+  exportTeams=competitionOrderedTeams(exportTeams);
+  const bestByPlayer=buildBestRecordByPlayer(exportTeams);
+  const countedPlayers=buildPlayerRecordCountMap(exportTeams);
+  const firstListed=firstPhaseListedPlayers();
+  const fontFamily='"Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",Arial,sans-serif';
+  const canvas=document.createElement("canvas");
+  const ctx=canvas.getContext("2d");
+  const C={bg:"#edf2f7",paper:"#ffffff",ink:"#1b2b3d",muted:"#50637b",line:"#d4dfe9",teal:"#13766a",head:"#263f56"};
+  const font=(size,weight=600)=>ctx.font=`${weight} ${size}px ${fontFamily}`;
+  const txt=(s,x,y,size=16,weight=600,color=C.ink,align="left")=>{
+    font(size,weight);ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline="middle";
+    ctx.fillText(String(s??""),x,y);
+  };
+  const rounded=(x,y,w,h,r,fill,stroke)=>drawRoundRect(ctx,x,y,w,h,r,fill,stroke);
+  // Character-aware wrapping handles CJK, spaces and long mixed-script names.
+  function lines(s,maxW,size,weight=600){
+    font(size,weight);
+    const result=[]; let line="";
+    for(const ch of Array.from(String(s??""))){
+      if(ch==="\n"){result.push(line);line="";continue;}
+      if(line && ctx.measureText(line+ch).width>maxW){result.push(line);line=ch;}
+      else line+=ch;
+    }
+    if(line||!result.length)result.push(line);
+    return result;
   }
-
-  const exportTeams=buildExportTeams();
-  if(!exportTeams.length){
-    alert("目前副本還沒有可分享的隊伍紀錄。");
-    return;
+  const pad=30, headerH=47, rankW=94, teamW=228, tileW=128, tileGap=7;
+  const showBossTimes=exportTeams.some(({result})=>result.boss1Ms||result.boss2Ms);
+  const playerW=tileW*SIZE+tileGap*(SIZE-1)+24, bossW=showBossTimes?108:0, totalW=154;
+  const tableW=rankW+teamW+playerW+bossW*2+totalW;
+  const width=tableW+pad*2;
+  const x0=pad,xTeam=x0+rankW,xPlayers=xTeam+teamW,xB1=xPlayers+playerW,xB2=xB1+bossW,xTotal=xB2+bossW;
+  const subtitle=dg.name||"目前副本";
+  const subtitleLines=lines(subtitle,tableW-48,21,700);
+  const tableY=pad+114+subtitleLines.length*28;
+  const themes={
+    best:{bg:"#d7f4e5",stroke:"#9edbbb",name:"#11523a",status:"#186447",label:"個人最佳"},
+    external:{bg:"#fff0d4",stroke:"#e9c17b",name:"#7e4309",status:"#8a4d0c",label:"外援"},
+    out:{bg:"#e7edf4",stroke:"#cfd9e3",name:"#455873",status:"#455873",label:"非最佳"},
+    single:{bg:"#f2f6fa",stroke:"#d5e0e9",name:C.ink,status:C.muted,label:""},
+    empty:{bg:"#f7f9fc",stroke:"#dfe6ed",name:"#8798ab",status:C.muted,label:""}
+  };
+  const rows=exportTeams.map(({team,result,roster})=>{
+    const players=Array.from({length:SIZE},(_,i)=>{
+      const member=roster[i]||null;
+      const status=phaseMemberStatus(member,result,bestByPlayer,countedPlayers);
+      const theme=themes[status]||themes.single;
+      const name=member?(member.name||(member.external?"外援":"—")):"—";
+      const first=!!member&&selectedPhase>1&&wasFirstPhaseListed(member,firstListed);
+      const labels=[theme.label,first?"第一期已上榜":""].filter(Boolean);
+      const nameLines=lines(name,tileW-14,16,750);
+      return {theme,labels,nameLines,first};
+    });
+    const teamLines=lines(team.name||"未命名隊伍",teamW-30,17,750);
+    const playerH=Math.max(54,...players.map(p=>14+p.nameLines.length*21+p.labels.length*18));
+    const rowH=Math.max(80,teamLines.length*23+48,playerH+24);
+    return {team,result,players,teamLines,playerH,rowH,ranked:competitionHasRank(result)};
+  });
+  const footerH=60;
+  const unrankedCount=rows.filter(r=>!r.ranked).length;
+  const sectionH=unrankedCount?34:0;
+  const tableH=headerH+rows.reduce((sum,r)=>sum+r.rowH,0)+sectionH;
+  const height=tableY+tableH+footerH+pad;
+  // Retina-quality exports, bounded to avoid oversized canvas allocations.
+  const scale=Math.min(2,16384/width,16384/height,Math.sqrt(42000000/(width*height)));
+  canvas.width=Math.max(1,Math.floor(width*scale));
+  canvas.height=Math.max(1,Math.floor(height*scale));
+  ctx.scale(canvas.width/width,canvas.height/height);
+  ctx.fillStyle=C.bg;ctx.fillRect(0,0,width,height);
+  // Title area
+  rounded(pad,pad,7,46,3,C.teal);
+  txt("夢回花深處",pad+20,pad+9,15,700,C.teal);
+  txt(`${SIZE} 人副本競速`,pad+20,pad+40,32,850);
+  const stat=`${PHASE_NAMES[selectedPhase]}  ·  ${rows.length} 隊`;
+  font(17,750);const statW=ctx.measureText(stat).width+34;
+  rounded(width-pad-statW,pad+10,statW,38,19,"#d3ede8");
+  txt(stat,width-pad-statW/2,pad+29,17,750,C.teal,"center");
+  subtitleLines.forEach((line,i)=>txt(line,pad+20,pad+83+i*28,21,700));
+  txt(`依通關時間排序 · 已上榜 ${rows.length-unrankedCount} 隊${unrankedCount?` · 未上榜 ${unrankedCount} 隊`:""}`,pad+20,tableY-20,15,500,C.muted);
+  // Single, tidy table; all team records remain in their original order.
+  rounded(x0,tableY,tableW,tableH,13,C.paper,C.line);
+  ctx.save();drawRoundRect(ctx,x0,tableY,tableW,tableH,13);ctx.clip();
+  ctx.fillStyle=C.head;ctx.fillRect(x0,tableY,tableW,headerH);
+  txt("排名",x0+rankW/2,tableY+headerH/2,15,800,"#f4f8fc","center");
+  txt("隊伍名稱 / 類型",xTeam+15,tableY+headerH/2,15,800,"#f4f8fc");
+  txt("隊伍成員",xPlayers+12,tableY+headerH/2,16,800,"#f4f8fc");
+  if(showBossTimes){
+    txt("BOSS 1",xB1+bossW/2,tableY+headerH/2,15,800,"#f4f8fc","center");
+    txt("BOSS 2",xB2+bossW/2,tableY+headerH/2,15,800,"#f4f8fc","center");
   }
+  txt("總通關時間",xTotal+totalW/2,tableY+headerH/2,15,800,"#f4f8fc","center");
+  let top=tableY+headerH;
+  let unrankedSectionY=null;
+  rows.forEach((row,idx)=>{
+    if(!row.ranked&&(idx===0||rows[idx-1].ranked)){
+      unrankedSectionY=top;
+      ctx.fillStyle="#cfdae8";ctx.fillRect(x0,top,tableW,sectionH);
+      txt(`未上榜 · ${unrankedCount} 隊`,x0+16,top+sectionH/2,15,800,"#344f6b");
+      top+=sectionH;
+    }
+    const {team,result,players,playerH,rowH,ranked}=row;
+    const mid=top+rowH/2;
+    ctx.fillStyle=ranked?(idx%2?"#f6f9fc":C.paper):(idx%2?"#e7edf5":"#edf2f8");ctx.fillRect(x0,top,tableW,rowH);
+    ctx.fillStyle=ranked?"#dff1ed":"#d7e2ef";ctx.fillRect(xTotal,top,totalW,rowH);
+    if(!ranked){ctx.fillStyle="#8096ae";ctx.fillRect(x0,top,4,rowH);}
+    ctx.strokeStyle=C.line;ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(x0,top+0.5);ctx.lineTo(x0+tableW,top+0.5);ctx.stroke();
+    const rank=ranked?`#${Number(result.rank)}`:"-";
+    font(18,800);const rankTextW=ctx.measureText(rank).width;
+    const rankChipW=Math.min(rankW-12,Math.max(58,rankTextW+18));
+    rounded(x0+(rankW-rankChipW)/2,mid-18,rankChipW,36,10,ranked?"#e9e2fa":"#cfdae8");
+    const rankSize=Math.min(18,18*(rankChipW-10)/Math.max(1,rankTextW));
+    txt(rank,x0+rankW/2,mid,rankSize,800,ranked?"#5833a5":"#405976","center");
+    const teamStart=mid-(row.teamLines.length*23+30)/2+11;
+    row.teamLines.forEach((line,i)=>txt(line,xTeam+15,teamStart+i*23,17,750));
+    const challenge=normalizeTeamMode(team)==="challenge";
+    const mode=teamModeLabel(team);
+    const badgeY=teamStart+row.teamLines.length*23-3;
+    rounded(xTeam+15,badgeY,54,24,7,challenge?"#ffebcc":"#d8f0e4");
+    txt(mode,xTeam+42,badgeY+12,13,750,challenge?"#8c4d11":"#1b674b","center");
+    const groupY=mid-playerH/2;
+    players.forEach((p,j)=>{
+      const px=xPlayers+12+j*(tileW+tileGap);
+      rounded(px,groupY,tileW,playerH,8,p.theme.bg,p.theme.stroke);
+      const blockH=p.nameLines.length*21+p.labels.length*18;
+      let yy=groupY+(playerH-blockH)/2+10.5;
+      p.nameLines.forEach(line=>{txt(line,px+tileW/2,yy,16,750,p.theme.name,"center");yy+=21;});
+      yy-=1.5;
+      p.labels.forEach(label=>{txt(label,px+tileW/2,yy,12,700,label==="第一期已上榜"?"#186447":p.theme.status,"center");yy+=18;});
+    });
+    const time=(ms)=>ms?fmtTime(ms):"—";
+    const b1=time(result.boss1Ms),b2=time(result.boss2Ms),total=time(result.timeMs);
+    function timeText(value,cx,maxW,size,weight,color){
+      font(size,weight);const measured=ctx.measureText(value).width;
+      txt(value,cx,mid,Math.min(size,size*maxW/Math.max(1,measured)),weight,value==="—"?C.muted:color,"center");
+    }
+    if(showBossTimes){
+      timeText(b1,xB1+bossW/2,bossW-12,18,700,C.ink);
+      timeText(b2,xB2+bossW/2,bossW-12,18,700,C.ink);
+    }
+    timeText(total,xTotal+totalW/2,totalW-12,24,850,ranked?"#116259":"#344f6b");
+    top+=rowH;
+  });
+  // Separators clarify major categories without boxing each piece of data.
+  ctx.strokeStyle=C.line;ctx.lineWidth=1;ctx.beginPath();
+  Array.from(new Set([xTeam,xPlayers,xB1,xTotal])).forEach(x=>{
+    const end=unrankedSectionY??tableY+tableH;
+    ctx.moveTo(x+0.5,tableY);ctx.lineTo(x+0.5,end);
+    if(unrankedSectionY!==null){ctx.moveTo(x+0.5,unrankedSectionY+sectionH);ctx.lineTo(x+0.5,tableY+tableH);}
+  });ctx.stroke();
+  ctx.restore();
+  const legend=[["個人最佳",themes.best],["非最佳",themes.out],["外援",themes.external],["未登錄",themes.empty]];
+  let lx=pad+4;const ly=tableY+tableH+30;
+  legend.forEach(([label,t])=>{
+    rounded(lx,ly-8,16,16,4,t.bg,t.stroke);
+    txt(label,lx+23,ly,14,600,C.muted);
+    font(14,600);lx+=ctx.measureText(label).width+48;
+  });
+  if(selectedPhase>1)txt("第一期已上榜：依原有紀錄標示",width-pad-2,ly,14,600,C.muted,"right");
+  return canvas;
+}
 
+function renderLegacyCompetitionPNG(dg,exportTeams){
+  exportTeams=competitionOrderedTeams(exportTeams);
   const bestByPlayer=buildBestRecordByPlayer(exportTeams);
   const countedPlayers=buildPlayerRecordCountMap(exportTeams);
   const firstListed=firstPhaseListedPlayers();
@@ -7765,7 +8078,7 @@ function exportPNG(){
   function fitText(ctx,text,maxWidth){
     let s=String(text??"");
     if(!s)return "";
-    while(s.length && ctx.measureText(s).width>maxWidth){
+    while(s.length && ctx.measureText(s+(s!==String(text??"")?"…":"")).width>maxWidth){
       s=s.slice(0,-1);
     }
     return s!==String(text??"") ? s+"…" : s;
@@ -7797,7 +8110,8 @@ function exportPNG(){
   ];
 
   const rows=exportTeams.map(({team,result,roster})=>({
-    rank:Number(result.rank||0)>0?`#${Number(result.rank)}`:"—",
+    ranked:competitionHasRank(result),
+    rank:competitionHasRank(result)?`#${Number(result.rank)}`:"-",
     team:team.name||"",
     mode:teamModeLabel(team),
     modeKey:normalizeTeamMode(team),
@@ -7814,27 +8128,32 @@ function exportPNG(){
   const headerH=46;
   const rowH=selectedPhase===1?64:82;
   const footerH=8;
+  const unrankedCount=rows.filter(r=>!r.ranked).length;
+  const sectionH=unrankedCount?32:0;
   const tableW=cols.reduce((sum,col)=>sum+col.width,0);
   const width=tableW+side*2;
-  const height=side*2+titleH+headerH+rowH*rows.length+footerH;
+  const height=side*2+titleH+headerH+rowH*rows.length+sectionH+footerH;
 
   const canvas=document.createElement("canvas");
-  canvas.width=width;
-  canvas.height=Math.max(height,280);
+  const logicalHeight=Math.max(height,280);
+  const scale=Math.min(2,16384/width,16384/logicalHeight,Math.sqrt(42000000/(width*logicalHeight)));
+  canvas.width=Math.max(1,Math.floor(width*scale));
+  canvas.height=Math.max(1,Math.floor(logicalHeight*scale));
   const ctx=canvas.getContext("2d");
+  ctx.scale(canvas.width/width,canvas.height/logicalHeight);
 
   ctx.fillStyle="#ffffff";
-  ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillRect(0,0,width,logicalHeight);
 
   ctx.fillStyle="#1f2f4d";
   ctx.font='900 28px Arial';
   ctx.textAlign="left";
   ctx.textBaseline="alphabetic";
-  ctx.fillText("10人副本競速",side,side+26);
+  ctx.fillText(`${SIZE}人副本競速`,side,side+26);
 
   ctx.fillStyle="#5d6c86";
   ctx.font='600 16px Arial';
-  ctx.fillText(`${dg.name||"目前副本"} · ${PHASE_NAMES[selectedPhase]} · 共 ${rows.length} 隊 · 依遊戲排名排序`,side,side+52);
+  ctx.fillText(`${dg.name||"目前副本"} · ${PHASE_NAMES[selectedPhase]} · 共 ${rows.length} 隊 · 依通關時間排序`,side,side+52);
 
   const tableX=side;
   const tableY=side+titleH;
@@ -7851,10 +8170,10 @@ function exportPNG(){
   ctx.beginPath();
   xs.forEach(x=>{
     ctx.moveTo(x+0.5, tableY);
-    ctx.lineTo(x+0.5, tableY+headerH+rows.length*rowH);
+    ctx.lineTo(x+0.5, tableY+headerH+rows.length*rowH+sectionH);
   });
   ctx.stroke();
-  ctx.strokeRect(tableX+0.5, tableY+0.5, tableW, headerH+rows.length*rowH);
+  ctx.strokeRect(tableX+0.5, tableY+0.5, tableW, headerH+rows.length*rowH+sectionH);
 
   // header
   ctx.fillStyle="#233555";
@@ -7869,14 +8188,19 @@ function exportPNG(){
   });
 
   rows.forEach((row,rowIndex)=>{
-    const top=tableY+headerH+rowIndex*rowH;
+    let top=tableY+headerH+rowIndex*rowH+(row.ranked?0:sectionH);
+    if(!row.ranked&&(rowIndex===0||rows[rowIndex-1].ranked)){
+      ctx.fillStyle="#dbe4ed";ctx.fillRect(tableX,top-sectionH,tableW,sectionH);
+      ctx.fillStyle="#4e6177";ctx.font='800 15px "Noto Sans TC",Arial';ctx.textAlign="left";ctx.textBaseline="middle";
+      ctx.fillText(`未上榜 · ${unrankedCount} 隊`,tableX+14,top-sectionH/2);
+    }
 
-    ctx.fillStyle=row.modeKey==="challenge"
+    ctx.fillStyle=!row.ranked?(rowIndex%2?"#eef2f6":"#f3f5f8"):row.modeKey==="challenge"
       ? (rowIndex%2===0?"#FFF2DD":"#FCE9C9")
       : (rowIndex%2===0?"#ffffff":"#f7f9fc");
     ctx.fillRect(tableX,top,tableW,rowH);
-    if(row.modeKey==="challenge"){
-      ctx.fillStyle="#DA9A39";
+    if(!row.ranked||row.modeKey==="challenge"){
+      ctx.fillStyle=!row.ranked?"#8a9caf":"#DA9A39";
       ctx.fillRect(tableX,top,5,rowH);
     }
 
@@ -7936,13 +8260,13 @@ function exportPNG(){
       let text=value;
 
       if(col.key==="rank"){
-        color="#7a3cff";
+        color=row.ranked?"#7a3cff":"#53677e";
         font='800 16px Arial';
       } else if(col.key==="mode"){
         color=row.modeKey==="challenge" ? "#d58a25" : "#1fa36d";
         font='800 15px Arial';
       } else if(col.key==="total"){
-        color="#15294f";
+        color=row.ranked?"#15294f":"#53677e";
         font='900 16px Arial';
       } else if(/^p\d+$/.test(col.key)){
         const member=value;
@@ -8001,28 +8325,135 @@ function exportPNG(){
   });
 
 
+  return canvas;
+}
+
+/* Share the exact same PNG bytes shown in the preview via download or clipboard. */
+let competitionPngState=null;
+let competitionPngRevision=0;
+let competitionPngStyle="modern";
+try{if(localStorage.getItem("wwm_competition_png_style")==="legacy")competitionPngStyle="legacy";}catch(e){}
+
+function releaseCompetitionPNG(){
+  if(competitionPngState?.url)URL.revokeObjectURL(competitionPngState.url);
+  if(competitionPngState){competitionPngState.url=null;competitionPngState.blob=null;}
+}
+function resetCompetitionPngZoom(){
+  const preview=$("competitionPngPreview");
+  preview.classList.remove("is-zoomed");
+  preview.scrollLeft=0;preview.scrollTop=0;
+  $("competitionPngZoom").textContent="放大檢視";
+  $("competitionPngZoom").setAttribute("aria-pressed","false");
+}
+function setCompetitionPngStatus(message,error=false){
+  const status=$("competitionPngStatus");
+  status.textContent=message;status.dataset.error=error?"1":"0";
+}
+function setCompetitionPngReady(ready){
+  ["competitionPngCopy","competitionPngDownload","competitionPngZoom"].forEach(id=>$(id).disabled=!ready);
+}
+async function updateCompetitionPNG(style){
+  if(!competitionPngState)return;
+  competitionPngStyle=style==="legacy"?"legacy":"modern";
+  try{localStorage.setItem("wwm_competition_png_style",competitionPngStyle)}catch(e){}
+  document.querySelectorAll("#competitionPngDialog [data-png-style]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.pngStyle===competitionPngStyle)));
+  const revision=++competitionPngRevision;
+  const state=competitionPngState;
+  const styleAtRender=competitionPngStyle;
+  const img=$("competitionPngImage");
+  img.hidden=true;img.removeAttribute("src");releaseCompetitionPNG();
+  resetCompetitionPngZoom();setCompetitionPngReady(false);
+  $("competitionPngPlaceholder").hidden=false;
+  $("competitionPngPlaceholder").textContent="正在產生圖片…";
+  setCompetitionPngStatus("正在準備 PNG");
   try{
-    canvas.toBlob(blob=>{
-      if(!blob){
-        alert("PNG 產生失敗。");
-        return;
-      }
-      const url=URL.createObjectURL(blob);
-      const a=document.createElement("a");
-      a.href=url;
-      a.download=`10人競速_${dg.name||"副本"}_${PHASE_NAMES[selectedPhase]}_表格戰績.png`;
-      a.style.display="none";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(()=>URL.revokeObjectURL(url),1500);
-      toast("PNG 已開始下載");
-    },"image/png");
+    if(document.fonts){
+      await Promise.race([Promise.allSettled([document.fonts.load('700 20px "Noto Sans TC"', "夢回花深處副本競速"),document.fonts.load('800 20px "Noto Sans TC"', "隊伍成員個人最佳")]),new Promise(resolve=>setTimeout(resolve,1000))]);
+    }
+    if(revision!==competitionPngRevision||state!==competitionPngState||!$("competitionPngDialog").open)return;
+    if(selectedPhase!==state.phase||currentDungeon()?.id!==state.dg.id)throw new Error("副本或期別已切換，請關閉後重新產生圖片");
+    const canvas=styleAtRender==="legacy"?renderLegacyCompetitionPNG(state.dg,state.teams):renderCompetitionPNG(state.dg,state.teams);
+    const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error("PNG 產生失敗")),"image/png"));
+    if(revision!==competitionPngRevision||state!==competitionPngState||!$("competitionPngDialog").open)return;
+    state.blob=blob;state.url=URL.createObjectURL(blob);
+    state.filename=`${SIZE}人競速_${state.dg.name||"副本"}_${PHASE_NAMES[state.phase]}_${styleAtRender==="legacy"?"舊版":"新版"}_表格戰績.png`;
+    state.dimensions=`${canvas.width} × ${canvas.height} px`;
+    // Set a logical zoom width instead of multiplying the retina dimensions on screen.
+    img.style.setProperty("--png-zoom-width",`${Math.min(canvas.width,Math.max(1000,Math.round(canvas.width/1.5)))}px`);
+    img.src=state.url;img.hidden=false;$("competitionPngPlaceholder").hidden=true;
+    setCompetitionPngStatus(state.dimensions);
+    setCompetitionPngReady(true);
   }catch(e){
-    console.error("PNG export failed",e);
-    alert(`PNG 產生失敗：${e?.message||e}`);
+    if(revision!==competitionPngRevision||state!==competitionPngState)return;
+    console.error("PNG preview failed",e);
+    $("competitionPngPlaceholder").textContent="圖片產生失敗，請切換樣式或重新開啟。";
+    setCompetitionPngStatus(e?.message||"PNG 產生失敗",true);
   }
 }
+function exportPNG(){
+  const dg=currentDungeon();
+  if(!dg){alert("目前沒有可匯出的副本。");return;}
+  const exportTeams=buildExportTeams();
+  if(!exportTeams.length){alert("目前副本還沒有可分享的隊伍紀錄。");return;}
+  const dialog=$("competitionPngDialog");
+  if(dialog.open)return;
+  // Keep a consistent data snapshot when changing styles.
+  competitionPngState={dg:JSON.parse(JSON.stringify(dg)),teams:JSON.parse(JSON.stringify(exportTeams)),phase:selectedPhase,url:null,blob:null};
+  dialog.showModal();
+  updateCompetitionPNG(competitionPngStyle);
+}
+function downloadCompetitionPNG(){
+  const state=competitionPngState;
+  if(!state?.blob)return;
+  const url=URL.createObjectURL(state.blob);
+  const a=document.createElement("a");
+  a.href=url;a.download=state.filename;a.style.display="none";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+  setCompetitionPngStatus("已開始下載 PNG");
+}
+async function copyCompetitionPNG(){
+  const state=competitionPngState;
+  const revision=competitionPngRevision;
+  if(!state?.blob)return;
+  // Use a ready Blob so the clipboard write executes within the user's click.
+  if(!navigator.clipboard?.write||typeof ClipboardItem==="undefined"){
+    setCompetitionPngStatus("瀏覽器不支援直接複製圖片，請右鍵／長按預覽圖片，或下載 PNG。",true);return;
+  }
+  const button=$("competitionPngCopy");
+  button.disabled=true;
+  try{
+    await navigator.clipboard.write([new ClipboardItem({"image/png":state.blob})]);
+    if(revision===competitionPngRevision&&state===competitionPngState)setCompetitionPngStatus("已複製圖片，可直接貼到 Discord。");
+  }catch(e){
+    console.warn("PNG clipboard write failed",e);
+    if(revision===competitionPngRevision&&state===competitionPngState)setCompetitionPngStatus("無法直接複製圖片，請確認剪貼簿權限，或右鍵／長按圖片、下載 PNG。",true);
+  }finally{
+    if(revision===competitionPngRevision&&state===competitionPngState)button.disabled=false;
+  }
+}
+const competitionPngDialog=$("competitionPngDialog");
+competitionPngDialog.querySelectorAll("[data-png-style]").forEach(b=>b.addEventListener("click",()=>updateCompetitionPNG(b.dataset.pngStyle)));
+$("competitionPngClose").addEventListener("click",()=>competitionPngDialog.close());
+$("competitionPngDownload").addEventListener("click",downloadCompetitionPNG);
+$("competitionPngCopy").addEventListener("click",copyCompetitionPNG);
+$("competitionPngZoom").addEventListener("click",()=>{
+  const preview=$("competitionPngPreview"),button=$("competitionPngZoom");
+  const zoomed=preview.classList.toggle("is-zoomed");
+  button.textContent=zoomed?"符合視窗":"放大檢視";button.setAttribute("aria-pressed",String(zoomed));
+  if(!zoomed){preview.scrollLeft=0;preview.scrollTop=0;}
+});
+competitionPngDialog.addEventListener("close",()=>{
+  ++competitionPngRevision;
+  releaseCompetitionPNG();competitionPngState=null;
+  const img=$("competitionPngImage");img.hidden=true;img.removeAttribute("src");
+  resetCompetitionPngZoom();setCompetitionPngReady(false);
+});
+window.addEventListener("keydown",event=>{
+  if(event.key==="Escape"&&competitionPngDialog.open){
+    event.preventDefault();event.stopImmediatePropagation();competitionPngDialog.close();
+  }
+},true);
 
 
 /* Firebase is optional and initialized AFTER the UI is already usable.
@@ -8787,7 +9218,7 @@ initFirebase();
   };
 
   renderQuick=function(){
-    const list=sortTeamsByManualRank(filteredVisibleTeams());
+    const list=sortTeamsByFinishTime(filteredVisibleTeams());
     $('quickGrid').innerHTML=list.length?list.map(t=>{
       const members=phaseMembersOf(t).filter(Boolean).map(v=>slotPerson(t,v)).filter(Boolean);
       const rank=manualRankOf(t),mode=normalizeTeamMode(t);
@@ -8825,7 +9256,7 @@ initFirebase();
   };
 
   renderTeams=function(){
-    const list=sortTeamsByManualRank(filteredVisibleTeams());
+    const list=sortTeamsByFinishTime(filteredVisibleTeams());
     const selected=selectedFilterPlayers();
     $('boardSub').textContent=selected.length ? `${selected.length} 人篩選 · ${list.length} 支隊伍` : `${PHASE_NAMES[selectedPhase]} · ${visibleTeams().length} 支隊伍`;
     if(!currentDungeon()){$('teamList').innerHTML=`<div class="empty">尚無副本</div>`;return;}
@@ -9974,7 +10405,7 @@ initFirebase();
     openedTeamStamp=teamUpdatedMs(t);
     const r=phaseResult(t);
     $id('speedScoreHeading').textContent=t.name;
-    $id('speedScoreSubtitle').textContent=`${PHASE_NAMES[selectedPhase]} · ${normalizeTeamMode(t)==='challenge'?'挑戰本':'普通本'}`;
+    $id('speedScoreSubtitle').textContent=`${PHASE_NAMES[selectedPhase]} · ${normalizeTeamMode(t)==='challenge'?'挑戰本':'普通本'}${rankReviewActive()?' · 名次核對中':''}`;
     $id('speedScoreRank').value=Number(r?.rank)>0?r.rank:'';
     $id('speedScoreTime').value=Number(r?.timeMs)>0?fmtTime(r.timeMs):'';
     $id('speedScoreBoss1').value=Number(r?.boss1Ms)>0?fmtTime(r.boss1Ms):'';
@@ -10010,7 +10441,13 @@ initFirebase();
     const v=values();if(!v)return;
     const existing=phaseResult(t);
     const changed=diffOf(existing||{},v);
-    if(existing&&!changed.length){toast('沒有需要更新的成績');return;}
+    if(existing&&!changed.length){
+      pending={unchanged:true};
+      $id('speedScoreChanges').innerHTML=`<div class="speed-score-diff"><span>名次未變更</span><strong>${rankReviewRank(existing)?"#"+rankReviewRank(existing):"未上榜"} · 確認已核對</strong></div>`;
+      $id('speedScoreForm').hidden=true;$id('speedScoreConfirm').hidden=false;
+      $id('speedScoreProceed').textContent='確認核對';$id('speedScoreCancel').textContent='返回修改';
+      return;
+    }
     const all=changed.length?changed:scoreFields.filter(([k])=>comparable(v,k)>0).map(([key,label])=>({key,label,old:0,new:comparable(v,key)}));
     const roster=rosterSnapshotFromTeam(t);
     const internal=roster.filter(m=>!m.external&&players.some(p=>p.id===m.id));
@@ -10030,6 +10467,10 @@ initFirebase();
       toast('隊伍資料剛被更新，請重新開啟確認後再儲存');
       return;
     }
+    if(pending.unchanged){
+      rankReviewMark(t,selectedPhase,'checked');
+      close();renderAll();toast('名次已核對，隊伍已移至下方');return;
+    }
     const old=phaseResult(t),v=pending.values,now=Date.now();
     const rid=old?.recordId||(selectedPhase===1?`record_${t.id}`:`record_${t.id}_p${selectedPhase}`);
     const existing=records.find(r=>r.id===rid);
@@ -10043,7 +10484,7 @@ initFirebase();
     if(index>=0)records[index]=rec;else records.push(rec);
     setPhaseResult(t,selectedPhase,{recordId:rec.id,mode:rec.mode,rank:rec.rank,boss1Ms:rec.boss1Ms,boss2Ms:rec.boss2Ms,timeMs:rec.timeMs,date:rec.date,note:rec.note,roster:rec.roster,createdAtMs:rec.createdAtMs,updatedAtMs:now});
     t.updatedAtMs=now;t._sync='pending';
-    saveLocalPage();close();renderAll();toast(old?'成績已更新':'已儲存成績');
+    saveLocalPage();rankReviewNoteSaved(t,rec.phase,old);close();renderAll();toast(rankReviewDone(t,rec.phase)&&rankReviewActive(t.dungeonId,rec.phase)?'成績已更新，隊伍已移至下方':old?'成績已更新':'已儲存成績');
     await syncRecord(rec);await syncTeam(t);await cleanupExtraTeamRecordsRemote(t.id,rid,selectedPhase);
   }
   $id('speedScoreProceed').addEventListener('click',()=>pending?commit():proceed());
@@ -10618,6 +11059,7 @@ initFirebase();
   },true);
   window.addEventListener('keydown',e=>{
     if(e.key!=='Escape')return;
+    if(document.getElementById('competitionPngDialog')?.open)return;
     if(guard.classList.contains('show')){
       e.preventDefault();e.stopImmediatePropagation();cancelExit();return;
     }
@@ -10820,7 +11262,8 @@ initFirebase();
 
 /* ===== Ranking grid: useful search / my-teams filter / readable card layout ===== */
 (function(){
-  let query='',onlyMine=false,order='rank',modeFilter='',statusFilter='',fullRoster=SIZE===5;
+  let query='',onlyMine=false,order='time',modeFilter='',statusFilter='',fullRoster=SIZE===5;
+  let lastNormalOrder='time',lastReviewScope='';
   const myKey='wwm_speed_my_player_v1';
   const byId=id=>document.getElementById(id);
   const findTeam=id=>visibleTeams().find(t=>String(t.id)===String(id));
@@ -10838,12 +11281,16 @@ initFirebase();
         <input type="search" id="speedQuickSearch" placeholder="搜尋隊伍或隊員" autocomplete="off" aria-label="搜尋隊伍或隊員">
       </label>
       <button type="button" id="speedQuickMine" class="speed-only-mine" aria-pressed="false">只看我的隊伍</button>
-      <select class="speed-quick-sort" id="speedQuickSort" aria-label="隊伍排序方式"><option value="rank">遊戲排名優先</option><option value="recent">最近更新優先</option><option value="time">通關時間最短</option><option value="vacancy">缺人最多</option></select>
+      <select class="speed-quick-sort" id="speedQuickSort" aria-label="隊伍排序方式"><option value="time" selected>通關時間最短</option><option value="review">更新檢查（待更新優先）</option><option value="rank">遊戲排名優先</option><option value="recent">最近更新優先</option><option value="vacancy">缺人最多</option></select>
       <select id="speedModeFilter" class="speed-quick-sort" aria-label="副本模式"><option value="">全部模式</option><option value="normal">普通本</option><option value="challenge">挑戰本</option></select>
       <select id="speedStatusFilter" class="speed-quick-sort" aria-label="隊伍狀態"><option value="">全部狀態</option><option value="open">尚有空位</option><option value="full">隊伍已滿</option><option value="unscored">未記錄成績</option><option value="scored">已有成績</option></select>
       <button type="button" id="speedRosterToggle" aria-pressed="${fullRoster}" class="speed-only-mine">${fullRoster?'精簡名單':'完整名單'}</button>
       <button type="button" id="speedResetFilters" class="speed-only-mine">重設篩選</button>
-      <span class="speed-quick-filter-count" id="speedQuickCount" aria-live="polite"></span>`;
+      <span class="speed-quick-filter-count" id="speedQuickCount" aria-live="polite"></span>
+      <div id="speedRankReviewBar" class="speed-rank-review-bar" hidden>
+        <div class="speed-rank-review-text"><strong>本次更新進度</strong><span id="speedRankReviewCount" role="status" aria-live="polite"></span></div>
+        <button type="button" id="speedRankReviewEnd" class="speed-only-mine">結束檢查</button>
+      </div>`;
     grid.before(box);
     byId('speedQuickSearch').addEventListener('input',e=>{query=normal(e.target.value);apply();});
     byId('speedQuickMine').addEventListener('click',()=>{
@@ -10855,11 +11302,40 @@ initFirebase();
       const btn=byId('speedQuickMine');btn.classList.toggle('is-active',onlyMine);btn.setAttribute('aria-pressed',String(onlyMine));
       apply();
     });
-    byId('speedQuickSort').addEventListener('change',e=>{order=e.target.value;apply();});
+    byId('speedQuickSort').addEventListener('change',e=>{
+      order=e.target.value;
+      if(order==='review')rankReviewSetActive(true);
+      else{lastNormalOrder=order;rankReviewSetActive(false);}
+      apply();
+    });
+    byId('speedRankReviewEnd').addEventListener('click',()=>{
+      const progress=rankReviewProgress();
+      if(progress.pending&&!confirm(`尚有 ${progress.pending} 隊未更新或核對，確定結束本次檢查？`))return;
+      rankReviewEnd();order=lastNormalOrder='time';byId('speedQuickSort').value=order;apply();
+    });
     byId('speedModeFilter').onchange=e=>{modeFilter=e.target.value;apply();};
     byId('speedStatusFilter').onchange=e=>{statusFilter=e.target.value;apply();};
     byId('speedRosterToggle').onclick=()=>{fullRoster=!fullRoster;const b=byId('speedRosterToggle');b.textContent=fullRoster?'精簡名單':'完整名單';b.setAttribute('aria-pressed',String(fullRoster));apply();};
-    byId('speedResetFilters').onclick=()=>{query='';onlyMine=false;order='rank';modeFilter=statusFilter='';byId('speedQuickSearch').value='';byId('speedQuickSort').value='rank';byId('speedModeFilter').value=byId('speedStatusFilter').value='';const b=byId('speedQuickMine');b.setAttribute('aria-pressed','false');b.classList.remove('is-active');apply();};
+    byId('speedResetFilters').onclick=()=>{query='';onlyMine=false;lastNormalOrder='time';order=rankReviewActive()?'review':'time';modeFilter=statusFilter='';byId('speedQuickSearch').value='';byId('speedQuickSort').value=order;byId('speedModeFilter').value=byId('speedStatusFilter').value='';const b=byId('speedQuickMine');b.setAttribute('aria-pressed','false');b.classList.remove('is-active');apply();};
+  }
+  function reviewGroupHeading(label,count,done){
+    const heading=document.createElement('div');
+    heading.className='rank-review-section'+(done?' is-done':'');
+    const name=document.createElement('strong');name.textContent=label;
+    const number=document.createElement('span');number.textContent=`${count} 隊`;
+    heading.append(name,number);
+    return heading;
+  }
+  function decorateRankReview(host,nameWrap,category,team){
+
+    host.classList.toggle('rank-review-done',category===2);
+    host.classList.toggle('rank-review-pending',category===0);
+    if(!nameWrap)return;
+    let label=nameWrap.querySelector('.rank-review-status');
+    if(category===0||category===2){
+      if(!label){label=document.createElement('span');label.className='rank-review-status';nameWrap.append(label);}
+      label.textContent=category===2?(rankReviewGet(team?.dungeonId)?.done.get(String(team?.id))==='checked'?'✓ 已核對':'✓ 已更新'):'待更新';
+    }else label?.remove();
   }
   function condenseRoster(card){
     const box=card.querySelector('.chips');if(!box)return;
@@ -10878,36 +11354,72 @@ initFirebase();
   function apply(){
     const grid=byId('quickGrid');if(!grid)return;
     addTools();
-    const rowCards=[...grid.querySelectorAll('.speed-quick-row')].map(row=>({row,card:row.querySelector('.quick-card[data-jump]')})).filter(x=>x.card);
+    const scope=rankReviewKey(),reviewing=rankReviewActive();
+    if(scope!==lastReviewScope){lastReviewScope=scope;order=reviewing?'review':lastNormalOrder;}
+    if(reviewing)order='review';
+    else if(order==='review')order=lastNormalOrder;
+    byId('speedQuickSort').value=order;
+    const reviewBar=byId('speedRankReviewBar');
+    reviewBar.hidden=!reviewing;
+    if(reviewing){
+      const {done,pending,total}=rankReviewProgress();
+      byId('speedRankReviewCount').textContent=total?`已完成 ${done}/${total} 隊 · 待更新 ${pending} 隊`:'目前沒有隊伍';
+      reviewBar.classList.toggle('all-done',total>0&&pending===0);
+    }
+    const listHost=byId('teamList');
+    // Remove only our previous headers; never remove, clone or replace team cards.
+    grid.querySelectorAll('.rank-review-section').forEach(el=>el.remove());
+    listHost?.querySelectorAll('.rank-review-section').forEach(el=>el.remove());
+    // Use the actual cards even when a render pass hasn't wrapped them yet.
+    const rowCards=[...grid.querySelectorAll('.quick-card[data-jump]')].map(card=>({row:card.closest('.speed-quick-row')||card,card}));
     const total=rowCards.length;
     if(!total){byId('speedQuickCount').textContent='';byId('speedQuickNothing')?.remove();return;}
-    const arr=rowCards.map(x=>({...x,team:findTeam(x.card.dataset.jump)}));
+    const arr=rowCards.map(x=>({...x,team:findTeam(x.card.dataset.jump)})).filter(x=>x.team);
     arr.forEach(({card})=>condenseRoster(card));
+    const compareTime=(a,b)=>{
+      const ta=validCompetitionTime(phaseResult(a.team)?.timeMs),tb=validCompetitionTime(phaseResult(b.team)?.timeMs);
+      return ta===tb?0:ta<tb?-1:1;
+    };
     arr.sort((a,b)=>{
+      if(reviewing){const ca=rankReviewCategory(a.team),cb=rankReviewCategory(b.team);return ca!==cb?ca-cb:compareTime(a,b);}
       if(order==='recent')return Number(teamUpdatedMs(b.team)||0)-Number(teamUpdatedMs(a.team)||0);
-      if(order==='time')return Number(phaseResult(a.team)?.timeMs||Infinity)-Number(phaseResult(b.team)?.timeMs||Infinity)||0;
+      if(order==='time')return compareTime(a,b);
       if(order==='vacancy')return phaseMembersOf(a.team).filter(Boolean).length-phaseMembersOf(b.team).filter(Boolean).length;
       const ra=manualRankOf(a.team)??Infinity,rb=manualRankOf(b.team)??Infinity;
-      if(ra!==rb)return ra-rb;
-      return Number(phaseResult(a.team)?.timeMs||Infinity)-Number(phaseResult(b.team)?.timeMs||Infinity);
+      return ra!==rb?ra-rb:compareTime(a,b);
     });
+    const listCards=new Map([...listHost.querySelectorAll('.team-card[id]')].map(el=>[el.id.slice(5),el]));
+    const groups={pending:[],done:[]};
     let visible=0;
-    const listHost=byId('teamList'), listCards=new Map([...listHost.querySelectorAll('.team-card[id]')].map(el=>[el.id.slice(5),el]));
     arr.forEach(({row,card,team})=>{
       const info=normal(`${team?.name||''} ${memberDisplayNames(team||{}).join(' ')} ${manualRankOf(team)||''}`);
-      const count=phaseMembersOf(team).filter(Boolean).length, scored=!!phaseResult(team);
+      const reviewCategory=reviewing?rankReviewCategory(team):-1;
+      decorateRankReview(row,card.querySelector('.quick-name-wrap'),reviewCategory,team);
+      const count=phaseMembersOf(team).filter(Boolean).length,scored=!!phaseResult(team);
       const statusOK=!statusFilter||(statusFilter==='open'&&count<SIZE)||(statusFilter==='full'&&count===SIZE)||(statusFilter==='unscored'&&!scored)||(statusFilter==='scored'&&scored);
       const matches=(!query||info.includes(query))&&(!onlyMine||isMyTeam(team))&&(!modeFilter||normalizeTeamMode(team)===modeFilter)&&statusOK;
       const badge=card.querySelector('.quick-count');if(badge){badge.classList.toggle('speed-full',count===SIZE);badge.setAttribute('title',count===SIZE?'隊伍已滿':`尚缺 ${SIZE-count} 人`);}
-
       row.hidden=!matches;
-      const listCard=listCards.get(String(team?.id));if(listCard){listCard.hidden=!matches;listHost.append(listCard);}
+      const listCard=listCards.get(String(team.id));
+      if(listCard){decorateRankReview(listCard,listCard.querySelector('.team-summary-main'),reviewCategory,team);listCard.hidden=!matches;}
       if(matches)visible++;
-      grid.append(row);
+      groups[reviewCategory===2?'done':'pending'].push({row,listCard,matches});
     });
+    // An explicit full-width separator forces the completed teams onto their own
+    // grid rows. Both the quick grid and the detailed management list use this.
+    const appendGroup=(items,label,isDone)=>{
+      const count=items.filter(x=>x.matches).length;
+      if(reviewing){
+        grid.append(reviewGroupHeading(label,count,isDone));
+        listHost.append(reviewGroupHeading(label,count,isDone));
+      }
+      items.forEach(({row,listCard})=>{grid.append(row);if(listCard)listHost.append(listCard);});
+    };
+    appendGroup(groups.pending,'待更新',false);
+    if(reviewing)appendGroup(groups.done,'已更新',true);
     let empty=byId('speedQuickNothing');
     if(!visible){
-      if(!empty){empty=document.createElement('div');empty.id='speedQuickNothing';grid.append(empty)}
+      if(!empty){empty=document.createElement('div');empty.id='speedQuickNothing';grid.append(empty);}
       empty.textContent=onlyMine?'目前沒有符合條件的我的隊伍':'沒有符合條件的隊伍';
     }else empty?.remove();
     byId('speedQuickCount').textContent=`${visible} / ${total} 隊`;
@@ -10922,6 +11434,8 @@ initFirebase();
   document.addEventListener('click',e=>{
     if(e.target.closest('#speedMyConfirm,#speedMyUnbind'))queueMicrotask(apply);
   });
+  rankReviewRefresh=apply;
+  window.addEventListener('pageshow',event=>{if(event.persisted){rankReviewScopes.clear();lastNormalOrder=order='time';lastReviewScope='';apply();}});
   addTools();apply();
 })();
 
@@ -10931,11 +11445,12 @@ initFirebase();
 (function(){
   function init(){
     const actions=document.querySelector('.hero .hero-actions');
-    if(!actions||actions.dataset.organized==='1')return;
+    if(!actions)return false;
+    if(actions.dataset.organized==='1')return true;
     const get=id=>document.getElementById(id);
     const profile=get('speedMyProfileBtn'),ranking=get('statsFocusBtn');
     const png=get('pngBtn'),excel=get('exportBtn'),players=get('playersBtn'),newDungeon=get('newDungeonBtn');
-    if(!profile||!ranking||!png||!excel||!players||!newDungeon)return;
+    if(!profile||!ranking||!png||!excel||!players||!newDungeon)return false;
     actions.dataset.organized='1';
     actions.classList.add('speed-actions-organized');
 
@@ -10964,19 +11479,20 @@ initFirebase();
       button.append(symbol,label);
       return button;
     }
-    popup.append(groupLabel('匯出排行榜'));
-    popup.append(item(png,'↓','產生 PNG'));
-    popup.append(item(excel,'▤','匯出 Excel'));
+    popup.append(groupLabel('匯出'));
+    popup.append(item(excel,'↓','匯出 Excel'));
     const divider=document.createElement('div');divider.className='speed-toolbar-separator';popup.append(divider);
     popup.append(groupLabel('管理'));
     popup.append(item(players,'♙','玩家資料'));
+    popup.append(item(newDungeon,'＋','新副本'));
     menu.append(trigger,popup);
 
-    left.append(profile,ranking);
-    right.append(menu,newDungeon);
-    actions.replaceChildren(left,right);
-    // Preserve the hidden legacy element, since older page logic may reference its ID.
+    png.textContent='產生 PNG';
+    left.append(png,profile,ranking);
+    right.append(menu);
+    // Capture before replacing children; the detached button cannot be looked up by ID.
     const legacyLimit=get('limitBtn');
+    actions.replaceChildren(left,right);
     if(legacyLimit){legacyLimit.hidden=true;actions.append(legacyLimit);}
 
     function setOpen(value){
@@ -10998,15 +11514,19 @@ initFirebase();
         setOpen(false);trigger.focus();
       }
     },true);
+    return true;
   }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
-  else init();
+  if(!init()){
+    const observer=new MutationObserver(()=>{if(init())observer.disconnect()});
+    observer.observe(document.querySelector('.hero-actions')||document.body,{childList:true,subtree:true});
+    document.addEventListener('DOMContentLoaded',()=>{if(init())observer.disconnect()},{once:true});
+  }
 })();
 </script>
 
 <script id="speed-nov-ux-script">
 (function(){const get=id=>document.getElementById(id), panel=get('playerPanel'),toggle=get('speedMobilePlayers');if(!panel||!toggle)return;let open=false;const collapse=document.createElement('button');collapse.type='button';collapse.className='speed-mobile-collapse btn';collapse.textContent='收合玩家';panel.querySelector('.panel-head')?.append(collapse);collapse.onclick=()=>{open=false;sync();toggle.scrollIntoView({block:'center'});};function sync(){panel.classList.toggle('speed-mobile-collapsed',!open);toggle.textContent=open?'收合玩家':'展開玩家';toggle.setAttribute('aria-expanded',String(open));}sync();toggle.onclick=()=>{open=!open;sync();if(open)panel.scrollIntoView({block:'nearest'});};get('speedMobileTeams').onclick=()=>document.querySelector('.quick')?.scrollIntoView({block:'start',behavior:'smooth'});get('speedMobileStandings').onclick=()=>get('phaseStandings')?.scrollIntoView({block:'start',behavior:'smooth'});})();
 </script>
-<script>if(location.protocol==='file:'){document.querySelectorAll('a[href="5人競速"],a[href="10人競速"],a[href="百業戰"]').forEach(a=>a.setAttribute('href',a.getAttribute('href')+'.html'));}</script>
+<script>if(location.protocol==='file:'){document.querySelectorAll('a[href="5人競速"],a[href="10人競速"]').forEach(a=>a.setAttribute('href',a.getAttribute('href')+'.html'));}</script>
 </body>
 </html>
